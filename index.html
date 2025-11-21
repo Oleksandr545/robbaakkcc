@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ROBLOX SERVER • BRAINROT EDITION 💀🔥</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      font-family: "Impact", "Arial Black", sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .noise {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      background-image: url("https://i.imgur.com/o5xK7Qp.gif"); /* static noise gif */
+      opacity: 0.08;
+      mix-blend-mode: overlay;
+    }
+
+    h1 {
+      font-size: 60px;
+      color: #ff2f6f;
+      margin-top: 40px;
+      text-shadow: 4px 4px 0 #00f2ff, -4px -4px 0 #ffe600;
+      animation: shake 0.2s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(1deg); }
+      100% { transform: rotate(-1deg); }
+    }
+
+    p {
+      font-size: 24px;
+      text-shadow: 2px 2px #ff0077;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-size: 24px;
+      background: #00ff88;
+      color: #000;
+      text-decoration: none;
+      font-weight: 900;
+      border: 4px solid #000;
+      box-shadow: 0 0 20px #00ff88;
+      transform: rotate(-2deg);
+      transition: 0.1s;
+    }
+
+    .btn:hover {
+      transform: rotate(2deg) scale(1.05);
+      background: #00ffaa;
+      box-shadow: 0 0 28px #00ffaa;
+    }
+
+    .copy-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #ff2f6f;
+      color: #fff;
+      font-size: 20px;
+      border: 3px solid #fff;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff2f6f;
+      transform: rotate(1deg);
+    }
+
+    .copy-btn:hover {
+      transform: rotate(-1deg) scale(1.07);
+    }
+
+    #inviteInput {
+      margin-top: 25px;
+      width: 80%;
+      font-size: 22px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 4px solid #ff00ea;
+      background: #111;
+      color: #0ff;
+      font-family: monospace;
+      text-align: center;
+    }
+
+    .copied {
+      margin-top: 10px;
+      color: #00ff88;
+      font-size: 20px;
+      display: none;
+    }
+
+    .meme {
+      width: 260px;
+      margin-top: 30px;
+      animation: spin 4s infinite linear;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+
+<h1>ROBLOX BRAINROT SERVER 💀🔥</h1>
+<p>JOIN US OR BECOME A GOOBER 😭🔥</p>
+
+<!-- MAIN BUTTON -->
+<a id="joinBtn" class="btn" href="YOUR_SERVER_LINK_HERE" target="_blank">
+  🚀 JOIN THE CHAOS SERVER 🚀
+</a>
+
+<!-- COPY LINK -->
+<br>
+<input id="inviteInput" type="text" readonly value="YOUR_SERVER_LINK_HERE" />
+<br>
+<button class="copy-btn" id="copyBtn">📋 COPY THE INVITE (DO IT) 📋</button>
+
+<div id="copied" class="copied">✔️ COPIED YOU LEGEND 🔥</div>
+
+<!-- MEME IMG -->
+<img class="meme" src="https://i.imgur.com/w3duR07.png" alt="goofy meme">
+
+<script>
+  const SERVER = "YOUR_SERVER_LINK_HERE"; // <-- REPLACE WITH YOUR LINK
+
+  document.getElementById("joinBtn").href = SERVER;
+  document.getElementById("inviteInput").value = SERVER;
+
+  const copied = document.getElementById("copied");
+
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(SERVER);
+      copied.style.display = "block";
+      setTimeout(() => copied.style.display = "none", 2000);
+    } catch {
+      alert("COPY FAILED 💀 (just copy manually)");
+    }
+  });
+</script>
+
+</body>
+</html>
